@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Idempotency Test Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create reservation (with idempotency)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-idempotency-key",
+            "value": "{{idempotency_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"espacioId\": \"1\", \"fecha\": \"2025-10-20\" }"
+        },
+        "url": {
+          "raw": "http://localhost:3000/gateway/reservations",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "gateway",
+            "reservations"
+          ]
+        }
+      }
+    }
+  ]
+}
